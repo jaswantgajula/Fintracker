@@ -1,0 +1,90 @@
+.transaction-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.tc-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.tc-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.income-icon {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+.expense-icon {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+}
+
+.tc-details h4 {
+  margin: 0 0 0.2rem 0;
+  font-size: 1.05rem;
+}
+
+.tc-category, .tc-date {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: inline-block;
+  margin-right: var(--spacing-md);
+}
+
+.tc-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.tc-amount {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.text-success { color: var(--success) !important; }
+.text-danger { color: var(--danger) !important; }
+
+.tc-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.2s ease;
+}
+
+.transaction-card:hover .tc-actions {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 600px) {
+  .tc-actions {
+    opacity: 1;
+    transform: none;
+  }
+  
+  .tc-amount {
+    font-size: 1rem;
+  }
+}
