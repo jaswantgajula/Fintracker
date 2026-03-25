@@ -81,65 +81,7 @@ This is how we organized the files in our computer, like organizing folders in a
 
 ---
 
-### 7. Code Explanation (Very Important)
-
-Let's look at a super important part of the code and translate it into plain English.
-
-**Part 1: The Brain (FinanceContext.jsx)**
-
-```javascript
-// 1. We tell React we want to create a special "Memory Box"
-export const FinanceContext = createContext();
-
-export const FinanceProvider = ({ children }) => {
-  // 2. We create a "Memory Space" for transactions.
-  // We check if the computer's secret diary (localStorage) already has old money saved.
-  const [transactions, setTransactions] = useState(() => {
-    const saved = localStorage.getItem("finance_transactions");
-    if (saved) return JSON.parse(saved);
-    return []; // If nothing is saved, start with zero!
-  });
-
-  // 3. We create an action to add NEW money to our memory
-  const addTransaction = (newMoney) => {
-    // Put the new money at the top of the list, and keep the old money below it
-    setTransactions([newMoney, ...transactions]);
-  };
-
-  // 4. We share this Memory Box with the rest of the app
-  return (
-    <FinanceContext.Provider value={{ transactions, addTransaction }}>
-      {children}
-    </FinanceContext.Provider>
-  );
-};
-```
-
-**Part 2: The Add Form (AddTransaction.jsx)**
-
-```javascript
-// 1. We ask the Brain for the power to "addTransaction"
-const { addTransaction } = useTransactions();
-
-// 2. What happens when the user clicks the "Save" button?
-const onSubmit = (data) => {
-  // 3. We use the power! We give the entered details to the brain.
-  addTransaction(data);
-
-  // 4. We show a green success message
-  toast.success("Saved successfully!");
-
-  // 5. We automatically teleport the user back to the Transactions list room
-  navigate("/transactions");
-};
-```
-
-**Why do we write it this way?**
-If the form saved its own data, the Dashboard wouldn't know about it! By having a "Context Brain", the form tells the brain, and the brain instantly tells the Dashboard to update the charts.
-
----
-
-### 8. Key Concepts Used
+### 7. Key Concepts Used
 
 - **Variables (State):** Imagine a whiteboard. You write the number "5" on it. If you spend money, you erase the "5" and write "4". In React, we call this whiteboard `useState`.
 - **API (Application Programming Interface):** Imagine you are sitting at a restaurant. You can't just walk into the kitchen and grab food. You tell the **Waiter** (the API) what you want, the Waiter goes to the kitchen (another computer on the internet), gets the live Currency Rates, and brings them back to your table.
@@ -148,7 +90,7 @@ If the form saved its own data, the Dashboard wouldn't know about it! By having 
 
 ---
 
-### 9. Challenges Faced
+### 8. Challenges Faced
 
 1. **Problem:** Whenever we refreshed the web page, all our added transactions completely disappeared!
    - _Solution:_ We used `localStorage` (the special vault) to automatically backup the transactions every single time a change was made.
@@ -159,7 +101,7 @@ If the form saved its own data, the Dashboard wouldn't know about it! By having 
 
 ---
 
-### 10. How to Run the Project
+### 9. How to Run the Project
 
 _It's like baking a cake! Here is the recipe:_
 
@@ -175,7 +117,7 @@ _It's like baking a cake! Here is the recipe:_
 
 ---
 
-### 11. Future Improvements
+### 10. Future Improvements
 
 What could we add to make this app even cooler later on?
 
@@ -185,7 +127,7 @@ What could we add to make this app even cooler later on?
 
 ---
 
-### 12. Summary
+### 11. Summary
 
 In short, the **Personal Finance App** is a smart digital notebook built with React blocks. It allows you to log the money you get and the money you spend. It acts like a smart robot that saves all your history, warns you if your budget is too high, and draws beautiful charts to make managing your piggy bank fun, colorful, and super easy!
 
